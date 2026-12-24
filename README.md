@@ -1,3 +1,6 @@
+> [!WARNING]
+> **本次上传未经人工审核。如有问题，请[提交 PR（Pull Request）](https://github.com/Stoneinwaves/matlab-fps/compare)。**
+
 # 基于 MATLAB App Designer 的射击、搜索与改枪模拟器
 
 面向对象课程设计，供学习、课堂演示和技术交流使用。版本 0.41.0。
