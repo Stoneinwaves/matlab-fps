@@ -1,5 +1,5 @@
 > [!WARNING]
-> **本次上传未经人工审核。如有问题，请[提交 PR（Pull Request）](https://github.com/Stoneinwaves/matlab-fps/compare)。**
+> **目前，本次上传的内容尚未经我本人审核，也未进行跨设备测试。我不保证项目能在所有设备上运行。请以我在课堂上的演示为主要参考。如有问题，请[提交 PR（Pull Request）](https://github.com/Stoneinwaves/matlab-fps/compare)。**
 
 # 基于 MATLAB App Designer 的射击、搜索与改枪模拟器
 
