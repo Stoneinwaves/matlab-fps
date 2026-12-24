@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1c29 url("fps_home_nav.png") center/cover;color:#f4f8fa;font:15px "Microsoft YaHei",sans-serif;height:100vh;overflow:hidden}
+main{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,24,38,.27)}
+article{width:min(396px,94vw);max-height:94vh;overflow:auto;background:rgba(17,32,46,.97);padding:35px 34px 28px;border:1px solid #385061;box-shadow:0 14px 50px #05162744}
+h1{font-size:42px;margin:10px 0 25px;letter-spacing:3px}small{color:#efc27a;font-size:13px;letter-spacing:2px}p{font-size:14px;color:#c2d1da;line-height:1.7;margin:8px 0}
+button,input{font:inherit;width:100%;border-radius:3px;border:0;outline-offset:3px}
+button{cursor:pointer;height:44px;background:#30475a;color:#f5f9fa;font-weight:bold}button:hover{filter:brightness(1.13)}button:disabled{opacity:.55;cursor:default}
+.gold{background:#f2c379;color:#172837}button.menu{margin:0 0 10px;height:50px;font-size:17px}
+footer{position:fixed;bottom:24px;left:26px;display:flex;gap:10px}footer button{width:auto;padding:0 22px}
+header{display:flex;gap:8px;margin:24px 0 16px}header button{font-size:16px}
+label{color:#d3dfe7;display:block;margin:12px 0;font-size:14px}input{padding:10px 12px;margin-top:7px;background:#0c1c2b;color:white;border:1px solid #41586a}
+input:focus{outline:1px solid #fac779}#notice{color:#f4cb88;min-height:24px;font-size:13px}#back{margin-top:8px;background:none;font-size:13px;color:#bfd0dc}
+h2{margin:0;font-size:26px}#exit{position:absolute;bottom:24px;right:26px;width:auto;padding:0 20px}
+@media(max-height:545px){article{padding:15px 22px}h1{font-size:30px}footer{bottom:10px;left:10px}header{margin:11px 0}#exit{bottom:10px;right:10px}}
+[hidden]{display:none!important}
+</style></head><body>
+<main><article id="start">
+<small>本地账号　/　0.41.0</small><h1>战术训练</h1>
+<button class="menu" disabled>开始搜打撤</button><button class="menu" disabled>死斗训练</button><button class="menu" disabled>进入靶场</button>
+<p>先登录，再读取你的仓库和设置。</p>
+</article>
+<article id="formbox" hidden><form id="f"><h2>本地账号</h2>
+<header><button type="button" id="login">登录</button><button type="button" id="register">注册</button></header>
+<label>账号<input id="name" required maxlength="28" placeholder="输入账号" autocomplete="off" spellcheck="false"></label>
+<label>密码<input id="pwd" type="password" required minlength="6" maxlength="128" autocomplete="off" placeholder="至少 6 个字符"></label>
+<label id="repeatLabel" hidden>确认密码<input type="password" id="repeat" maxlength="128" autocomplete="off"></label>
+<p id="notice" role="status"></p>
+<button id="go" class="gold">登录并进入</button><button type="button" id="back">返回</button></form></article></main>
+<footer id="foot"><button id="open" class="gold">登录 / 注册</button></footer><button id="exit">退出</button>
+<script>
+const $=s=>document.getElementById(s);let bridge,busy=false,mode='login';
+function setup(htmlComponent){bridge=htmlComponent;bridge.addEventListener("DataChanged",()=>{let m=bridge.Data;if(!m||!m.notice)return;$('notice').textContent=m.notice;lock(!!m.ready)})}
+function lock(on){busy=on;for(const n of ['go','login','register','back','name','pwd','repeat'])$(n).disabled=on}
+function show(open){$('formbox').hidden=!open;$('start').hidden=$('foot').hidden=$('exit').hidden=open;if(open)tab('login');else $('f').reset()}
+function tab(k){if(busy)return;mode=k;$('login').className=k==='login'?'gold':'';$('register').className=k==='register'?'gold':'';$('repeatLabel').hidden=k!=='register';$('repeat').required=k==='register';$('pwd').value=$('repeat').value='';$('go').textContent=k==='register'?'注册并进入':'登录并进入';$('notice').textContent=k==='register'?'新账号使用独立的本机存档。':'';$('name').focus()}
+$('open').onclick=()=>show(true);$('exit').onclick=()=>{if(bridge)bridge.Data={action:'exit'}};
+$('login').onclick=()=>tab('login');$('register').onclick=()=>tab('register');$('back').onclick=()=>show(false);
+$('f').onsubmit=e=>{e.preventDefault();if(busy)return;let name=$('name').value.trim(),password=$('pwd').value;if(!name){$('notice').textContent='请输入账号。';return}
+if(mode==='register'&&password!==$('repeat').value){$('notice').textContent='两次输入的密码不一致。';return}
+if(!bridge){$('notice').textContent='请在 MATLAB 中运行 startPlayer。';return}
+lock(true);$('notice').textContent='正在读取本地资料…';$('pwd').value=$('repeat').value='';bridge.Data={action:mode,name,password,seq:Date.now()}}
+</script></body></html>

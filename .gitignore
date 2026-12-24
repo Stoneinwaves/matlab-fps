@@ -1,0 +1,15 @@
+*.mat
+*.mlapp
+*.dll
+*.wav
+*.png
+*.jpg
+*.zip
+*.bak
+*.asv
+*.db
+*.sqlite*
+*.log
+存档/
+fps_audio/
+.env*
